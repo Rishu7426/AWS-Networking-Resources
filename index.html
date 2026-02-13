@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Networking Catalog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .side-panel {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+
+        .side-panel.open {
+            transform: translateX(0);
+        }
+
+        .backdrop {
+            display: none;
+            backdrop-filter: blur(4px);
+        }
+
+        .backdrop.open {
+            display: block;
+        }
+
+        .line-clamp-1 {
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+
+    <div class="flex">
+        <!-- Main Content -->
+        <main id="main-content" class="flex-1 transition-all duration-300 p-4 md:p-8">
+            <div class="max-w-6xl mx-auto">
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="bg-orange-500 p-2 rounded-lg text-white">
+                                <i data-lucide="network" size="24"></i>
+                            </div>
+                            <h1 class="text-3xl font-extrabold tracking-tight">AWS Networking Catalog</h1>
+                        </div>
+                        <p class="text-slate-500 max-w-lg">
+                            Explore the foundational networking services that power the AWS Cloud. Filter by category or use the interactive documentation.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Search & Filters -->
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 mb-6 space-y-4">
+                    <div class="flex flex-col md:flex-row gap-4 items-center">
+                        <div class="relative flex-1 w-full">
+                            <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size="18"></i>
+                            <input
+                                id="search-input"
+                                type="text"
+                                placeholder="Search resources or descriptions..."
+                                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all"
+                            >
+                        </div>
+                        <div id="category-filters" class="flex flex-wrap gap-2 justify-center md:justify-start">
+                            <!-- Categories injected here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Container -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50/80 border-b border-slate-200 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                                    <th class="px-6 py-4 cursor-pointer hover:bg-slate-100 transition-colors" onclick="handleSort('resource')">
+                                        <div class="flex items-center gap-2">
+                                            Service Name <i data-lucide="arrow-up-down" size="12"></i>
+                                        </div>
+                                    </th>
+                                    <th class="px-6 py-4 cursor-pointer hover:bg-slate-100 transition-colors" onclick="handleSort('category')">
+                                        <div class="flex items-center gap-2">
+                                            Type <i data-lucide="arrow-up-down" size="12"></i>
+                                        </div>
+                                    </th>
+                                    <th class="px-6 py-4">Overview</th>
+                                    <th class="px-6 py-4 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resource-table-body" class="divide-y divide-slate-100">
+                                <!-- Table rows injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Docs Side Panel -->
+        <div id="docs-panel" class="side-panel fixed top-0 right-0 h-full bg-white border-l border-slate-200 shadow-2xl w-full md:w-96 z-50 flex flex-col">
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <div class="flex items-center gap-3">
+                    <div id="panel-icon" class="p-2 bg-white rounded-xl shadow-sm border border-slate-200">
+                        <!-- Icon injected -->
+                    </div>
+                    <h2 id="panel-title" class="font-bold text-lg leading-tight text-slate-900">Resource Name</h2>
+                </div>
+                <button onclick="closeDocs()" class="p-2 hover:bg-slate-200 rounded-full transition-colors text-slate-500">
+                    <i data-lucide="x" size="20"></i>
+                </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-6 space-y-8">
+                <section>
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3 flex items-center gap-2">
+                        <i data-lucide="info" size="14" class="text-orange-500"></i> Technical Overview
+                    </h3>
+                    <p id="panel-details" class="text-slate-600 text-sm leading-relaxed"></p>
+                </section>
+
+                <section>
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3">Key Use Cases</h3>
+                    <ul id="panel-use-cases" class="space-y-2">
+                        <!-- List items injected -->
+                    </ul>
+                </section>
+
+                <section class="bg-orange-50 p-4 rounded-2xl border border-orange-100">
+                    <h3 class="text-orange-900 text-xs font-bold uppercase tracking-widest mb-2">Exam Pro-Tip</h3>
+                    <p id="panel-takeaway" class="text-orange-800 text-sm italic"></p>
+                </section>
+
+                <div class="pt-4 border-t border-slate-100">
+                    <a id="panel-link" href="#" target="_blank" class="w-full flex items-center justify-center gap-2 bg-slate-900 text-white py-3 rounded-xl font-bold hover:bg-slate-800 transition-colors shadow-lg shadow-slate-900/10">
+                        Official Documentation <i data-lucide="external-link" size="16"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Backdrop -->
+        <div id="backdrop" onclick="closeDocs()" class="backdrop fixed inset-0 bg-slate-900/20 z-40"></div>
+    </div>
+
+    <script>
+        const resources = [
+            {
+                resource: "Amazon Virtual Private Cloud (VPC)",
+                category: "Foundation",
+                description: "Logically isolated section of the AWS Cloud to launch resources in a virtual network you define.",
+                details: "The VPC is the networking foundation of AWS. It gives you full control over your virtual networking environment, including resource placement, connectivity, and security.",
+                useCases: ["Isolating multi-tier applications", "Extending data centers to the cloud", "Hosting public-facing websites"],
+                keyTakeaway: "Everything starts with a VPC. It is regional in scope.",
+                link: "https://aws.amazon.com/vpc/",
+                icon: 'network',
+                iconColor: 'text-blue-500'
+            },
+            {
+                resource: "Subnet",
+                category: "Foundation",
+                description: "Section of a VPC that can contain resources; used to organize resources into public or private segments.",
+                details: "Subnets reside within a single Availability Zone. Public subnets have a route to an Internet Gateway; private subnets do not.",
+                useCases: ["Separating web servers (public) from databases (private)", "Defining network boundaries within a VPC"],
+                keyTakeaway: "1 Subnet = 1 Availability Zone.",
+                link: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Subnets.html",
+                icon: 'network',
+                iconColor: 'text-blue-400'
+            },
+            {
+                resource: "Internet Gateway",
+                category: "Connectivity",
+                description: "Connection between a VPC and the internet allowing public traffic access.",
+                details: "A horizontally scaled, redundant, and highly available VPC component that allows communication between your VPC and the internet.",
+                useCases: ["Providing internet access to EC2 instances", "Enabling public-facing endpoints"],
+                keyTakeaway: "You attach one IGW per VPC to make it 'Public'.",
+                link: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
+                icon: 'globe',
+                iconColor: 'text-green-500'
+            },
+            {
+                resource: "Virtual Private Gateway",
+                category: "Connectivity",
+                description: "Component allowing protected internet traffic from approved private networks into the VPC.",
+                details: "The VPN endpoint on the AWS side of a Site-to-Site VPN connection.",
+                useCases: ["Connecting on-premises offices to AWS VPCs", "Creating hybrid cloud architectures"],
+                keyTakeaway: "Used specifically for VPN and Direct Connect 'Private' traffic.",
+                link: "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPG.html",
+                icon: 'lock',
+                iconColor: 'text-purple-500'
+            },
+            {
+                resource: "AWS Client VPN",
+                category: "Connectivity",
+                description: "Managed VPN service to connect remote workers and on-premises networks to the cloud.",
+                details: "A client-based VPN service that scales based on the number of users connected simultaneously.",
+                useCases: ["Remote employees accessing internal apps", "Developers connecting to private DBs"],
+                keyTakeaway: "Endpoint for individual users/laptops.",
+                link: "https://aws.amazon.com/vpn/client-vpn/",
+                icon: 'lock',
+                iconColor: 'text-purple-400'
+            },
+            {
+                resource: "AWS Site-to-Site VPN",
+                category: "Connectivity",
+                description: "Secure connection between data centers/offices and AWS Cloud resources.",
+                details: "Creates an encrypted tunnel over the public internet between your network and your VPC.",
+                useCases: ["Quickly linking a branch office to AWS", "Backup for Direct Connect"],
+                keyTakeaway: "Fast to set up, but uses public internet bandwidth.",
+                link: "https://aws.amazon.com/vpn/site-to-site-vpn/",
+                icon: 'lock',
+                iconColor: 'text-purple-600'
+            },
+            {
+                resource: "AWS PrivateLink",
+                category: "Connectivity",
+                description: "Privately connect VPCs to services as though they were in your own VPC.",
+                details: "Traffic doesn't leave the Amazon network. Uses Interface VPC Endpoints to connect services.",
+                useCases: ["Connecting to SaaS apps privately", "Exposing internal services to other VPCs"],
+                keyTakeaway: "Best for security; traffic never touches the public internet.",
+                link: "https://aws.amazon.com/privatelink/",
+                icon: 'lock',
+                iconColor: 'text-indigo-500'
+            },
+            {
+                resource: "AWS Direct Connect",
+                category: "Connectivity",
+                description: "Dedicated private network connection between your data center and AWS.",
+                details: "Bypasses the internet entirely for a consistent, high-bandwidth connection.",
+                useCases: ["Heavy data migration", "Real-time data feeds", "Predictable latency requirements"],
+                keyTakeaway: "Physical fiber connection; most expensive but highest performance.",
+                link: "https://aws.amazon.com/directconnect/",
+                icon: 'arrow-up-down',
+                iconColor: 'text-orange-500'
+            },
+            {
+                resource: "Network Access Control List (NACL)",
+                category: "Security",
+                description: "Stateless packet filtering at the subnet level to control inbound/outbound traffic.",
+                details: "First line of defense for a subnet. Rules are evaluated in numerical order.",
+                useCases: ["Blocking specific IP addresses (Blacklisting)", "Broad subnet-level security"],
+                keyTakeaway: "Stateless: You must allow both Inbound AND Outbound.",
+                link: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+                icon: 'shield',
+                iconColor: 'text-red-500'
+            },
+            {
+                resource: "Security Groups",
+                category: "Security",
+                description: "Stateful packet filtering at the instance level to control traffic for a specific resource.",
+                details: "Acts as a virtual firewall for EC2 instances. All rules are 'Allow' by default.",
+                useCases: ["Permitting SSH/RDP access to instances", "Allowing web traffic on port 80/443"],
+                keyTakeaway: "Stateful: If you allow inbound, outbound is automatic.",
+                link: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html",
+                icon: 'shield',
+                iconColor: 'text-red-400'
+            },
+            {
+                resource: "Domain Name System (DNS)",
+                category: "Routing",
+                description: "Translates human-readable domain names to machine-readable IP addresses.",
+                details: "The phonebook of the internet. AWS uses Route 53 to manage these records.",
+                useCases: ["Mapping example.com to an IP address", "Health checks for endpoints"],
+                keyTakeaway: "DNS = Human names to IPs.",
+                link: "https://aws.amazon.com/route53/what-is-dns/",
+                icon: 'globe',
+                iconColor: 'text-cyan-500'
+            },
+            {
+                resource: "Amazon Route 53",
+                category: "Routing",
+                description: "Scalable DNS web service for routing traffic, domain registration, and health checks.",
+                details: "Supports advanced routing like Latency-based, Geolocation, and Failover.",
+                useCases: ["Global application routing", "Automated failover between regions"],
+                keyTakeaway: "Highly available (100% SLA) global DNS service.",
+                link: "https://aws.amazon.com/route53/",
+                icon: 'globe',
+                iconColor: 'text-cyan-600'
+            },
+            {
+                resource: "Amazon CloudFront",
+                category: "Content Delivery",
+                description: "CDN service that speeds up distribution of content through edge locations with low latency.",
+                details: "Caches static and dynamic content at Edge Locations closer to users.",
+                useCases: ["Streaming video content", "Speeding up website image loading", "DDoS protection via AWS Shield"],
+                keyTakeaway: "Content is cached globally for performance.",
+                link: "https://aws.amazon.com/cloudfront/",
+                icon: 'globe',
+                iconColor: 'text-blue-600'
+            },
+            {
+                resource: "AWS Global Accelerator",
+                category: "Performance",
+                description: "Improves availability and performance by routing traffic through the AWS global network.",
+                details: "Provides two static IP addresses as a fixed entry point to your applications.",
+                useCases: ["Non-HTTP use cases (gaming, VoIP)", "Instant failover across regions"],
+                keyTakeaway: "Uses the AWS Private Network, not the public internet.",
+                link: "https://aws.amazon.com/global-accelerator/",
+                icon: 'globe',
+                iconColor: 'text-yellow-500'
+            },
+            {
+                resource: "Amazon Transit Gateway",
+                category: "Connectivity",
+                description: "Network transit hub used to interconnect VPCs and on-premises networks.",
+                details: "Simplifies network topology by acting as a central hub. No more complex peering webs.",
+                useCases: ["Connecting 100s of VPCs together", "Centralizing internet egress/ingress"],
+                keyTakeaway: "Hub-and-spoke model for large architectures.",
+                link: "https://aws.amazon.com/transit-gateway/",
+                icon: 'network',
+                iconColor: 'text-blue-700'
+            },
+            {
+                resource: "NAT Gateway",
+                category: "Connectivity",
+                description: "Allows instances in a private subnet to connect to the internet while preventing external initiation.",
+                details: "Managed NAT service that scales automatically. Replaces older NAT Instances.",
+                useCases: ["Letting private DBs download software patches", "Securing egress-only traffic"],
+                keyTakeaway: "Outbound traffic only; initiated from inside.",
+                link: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+                icon: 'network',
+                iconColor: 'text-emerald-500'
+            },
+            {
+                resource: "Amazon API Gateway",
+                category: "Application",
+                description: "Service for creating, publishing, maintaining, monitoring, and securing APIs at scale.",
+                details: "Handles traffic management, CORS support, authorization, and throttling.",
+                useCases: ["Building serverless backends with Lambda", "Exposing legacy APIs safely"],
+                keyTakeaway: "The 'Front Door' for application APIs.",
+                link: "https://aws.amazon.com/api-gateway/",
+                icon: 'server',
+                iconColor: 'text-orange-600'
+            }
+        ];
+
+        let state = {
+            searchTerm: '',
+            selectedCategory: 'All',
+            sortKey: 'resource',
+            sortDirection: 'asc',
+            activeResource: null
+        };
+
+        const categoryColors = {
+            'Foundation': 'bg-blue-100 text-blue-800 border-blue-200',
+            'Connectivity': 'bg-purple-100 text-purple-800 border-purple-200',
+            'Security': 'bg-red-100 text-red-800 border-red-200',
+            'Routing': 'bg-cyan-100 text-cyan-800 border-cyan-200',
+            'Content Delivery': 'bg-indigo-100 text-indigo-800 border-indigo-200',
+            'Performance': 'bg-yellow-100 text-yellow-800 border-yellow-200',
+            'Application': 'bg-orange-100 text-orange-800 border-orange-200'
+        };
+
+        function init() {
+            renderCategories();
+            renderTable();
+            
+            document.getElementById('search-input').addEventListener('input', (e) => {
+                state.searchTerm = e.target.value;
+                renderTable();
+            });
+
+            lucide.createIcons();
+        }
+
+        function renderCategories() {
+            const cats = ['All', ...new Set(resources.map(r => r.category))];
+            const container = document.getElementById('category-filters');
+            container.innerHTML = cats.map(cat => `
+                <button 
+                    onclick="setCategory('${cat}')"
+                    class="category-btn px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+                        state.selectedCategory === cat 
+                        ? 'bg-orange-500 text-white shadow-md shadow-orange-500/20' 
+                        : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                    }"
+                >
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function setCategory(cat) {
+            state.selectedCategory = cat;
+            renderCategories();
+            renderTable();
+        }
+
+        function handleSort(key) {
+            if (state.sortKey === key) {
+                state.sortDirection = state.sortDirection === 'asc' ? 'desc' : 'asc';
+            } else {
+                state.sortKey = key;
+                state.sortDirection = 'asc';
+            }
+            renderTable();
+        }
+
+        function renderTable() {
+            const filtered = resources.filter(item => {
+                const matchesSearch = item.resource.toLowerCase().includes(state.searchTerm.toLowerCase()) ||
+                                    item.description.toLowerCase().includes(state.searchTerm.toLowerCase());
+                const matchesCategory = state.selectedCategory === 'All' || item.category === state.selectedCategory;
+                return matchesSearch && matchesCategory;
+            });
+
+            filtered.sort((a, b) => {
+                const valA = a[state.sortKey].toLowerCase();
+                const valB = b[state.sortKey].toLowerCase();
+                if (valA < valB) return state.sortDirection === 'asc' ? -1 : 1;
+                if (valA > valB) return state.sortDirection === 'asc' ? 1 : -1;
+                return 0;
+            });
+
+            const tbody = document.getElementById('resource-table-body');
+            tbody.innerHTML = filtered.map(row => `
+                <tr 
+                    onclick="openDocs('${row.resource}')"
+                    class="hover:bg-slate-50 transition-colors cursor-pointer group ${state.activeResource?.resource === row.resource ? 'bg-orange-50/50' : ''}"
+                >
+                    <td class="px-6 py-5">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2 rounded-xl bg-white shadow-sm border border-slate-100 group-hover:scale-110 transition-transform">
+                                <i data-lucide="${row.icon}" class="${row.iconColor} w-5 h-5"></i>
+                            </div>
+                            <span class="font-bold text-slate-800">${row.resource}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-5 whitespace-nowrap">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${categoryColors[row.category] || ''}">
+                            ${row.category}
+                        </span>
+                    </td>
+                    <td class="px-6 py-5 text-sm text-slate-500 line-clamp-1 max-w-xs mt-4">
+                        ${row.description}
+                    </td>
+                    <td class="px-6 py-5 text-right whitespace-nowrap">
+                        <button class="text-orange-600 font-semibold text-xs flex items-center gap-1 justify-end ml-auto hover:underline">
+                            <i data-lucide="book-open" size="14"></i> View Docs
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function openDocs(name) {
+            const resource = resources.find(r => r.resource === name);
+            state.activeResource = resource;
+
+            document.getElementById('panel-title').innerText = resource.resource;
+            document.getElementById('panel-details').innerText = resource.details;
+            document.getElementById('panel-takeaway').innerText = resource.keyTakeaway;
+            document.getElementById('panel-link').href = resource.link;
+            
+            document.getElementById('panel-icon').innerHTML = `<i data-lucide="${resource.icon}" class="${resource.iconColor} w-5 h-5"></i>`;
+            
+            document.getElementById('panel-use-cases').innerHTML = resource.useCases.map(uc => `
+                <li class="flex items-start gap-2 text-sm text-slate-700 bg-slate-50 p-2 rounded-lg border border-slate-100">
+                    <i data-lucide="check-circle-2" class="text-green-500 mt-0.5 shrink-0" size="16"></i>
+                    ${uc}
+                </li>
+            `).join('');
+
+            document.getElementById('docs-panel').classList.add('open');
+            document.getElementById('backdrop').classList.add('open');
+            document.getElementById('main-content').classList.add('md:pr-96');
+            
+            renderTable();
+            lucide.createIcons();
+        }
+
+        function closeDocs() {
+            state.activeResource = null;
+            document.getElementById('docs-panel').classList.remove('open');
+            document.getElementById('backdrop').classList.remove('open');
+            document.getElementById('main-content').classList.remove('md:pr-96');
+            renderTable();
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
