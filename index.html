@@ -124,12 +124,12 @@
             <div class="flex-1 overflow-y-auto p-6 space-y-8">
                 <section>
                     <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3 flex items-center gap-2">
-                        <i data-lucide="info" size="14" class="text-orange-500"></i> Technical Overview
+                        <i data-lucide="info" size="14" class="text-orange-500"></i> Description
                     </h3>
                     <p id="panel-details" class="text-slate-600 text-sm leading-relaxed"></p>
                 </section>
 
-                <section>
+                <section id="use-cases-section">
                     <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3">Key Use Cases</h3>
                     <ul id="panel-use-cases" class="space-y-2">
                         <!-- List items injected -->
@@ -156,10 +156,10 @@
     <script>
         const resources = [
             {
-                resource: "Amazon Virtual Private Cloud (VPC)",
+                resource: "Amazon Virtual Private Cloud",
                 category: "Foundation",
-                description: "Logically isolated section of the AWS Cloud to launch resources in a virtual network you define.",
-                details: "The VPC is the networking foundation of AWS. It gives you full control over your virtual networking environment, including resource placement, connectivity, and security.",
+                description: "Amazon VPC is a service to provision a logically isolated section of the AWS Cloud where you can launch AWS resources in a virtual network that you define.",
+                details: "Amazon VPC is a service to provision a logically isolated section of the AWS Cloud where you can launch AWS resources in a virtual network that you define.",
                 useCases: ["Isolating multi-tier applications", "Extending data centers to the cloud", "Hosting public-facing websites"],
                 keyTakeaway: "Everything starts with a VPC. It is regional in scope.",
                 link: "https://aws.amazon.com/vpc/",
@@ -169,8 +169,8 @@
             {
                 resource: "Subnet",
                 category: "Foundation",
-                description: "Section of a VPC that can contain resources; used to organize resources into public or private segments.",
-                details: "Subnets reside within a single Availability Zone. Public subnets have a route to an Internet Gateway; private subnets do not.",
+                description: "A subnet is a section of a VPC that can contain resources and is used to organize your resources. They can contain be either public or private.",
+                details: "A subnet is a section of a VPC that can contain resources and is used to organize your resources. They can contain be either public or private.",
                 useCases: ["Separating web servers (public) from databases (private)", "Defining network boundaries within a VPC"],
                 keyTakeaway: "1 Subnet = 1 Availability Zone.",
                 link: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Subnets.html",
@@ -178,10 +178,10 @@
                 iconColor: 'text-blue-400'
             },
             {
-                resource: "Internet Gateway",
+                resource: "Internet gateway",
                 category: "Connectivity",
-                description: "Connection between a VPC and the internet allowing public traffic access.",
-                details: "A horizontally scaled, redundant, and highly available VPC component that allows communication between your VPC and the internet.",
+                description: "An internet gateway is a connection between a VPC and the internet. It allows public traffic from the internet to access your VPC.",
+                details: "An internet gateway is a connection between a VPC and the internet. It allows public traffic from the internet to access your VPC.",
                 useCases: ["Providing internet access to EC2 instances", "Enabling public-facing endpoints"],
                 keyTakeaway: "You attach one IGW per VPC to make it 'Public'.",
                 link: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
@@ -189,10 +189,10 @@
                 iconColor: 'text-green-500'
             },
             {
-                resource: "Virtual Private Gateway",
+                resource: "Virtual private gateway",
                 category: "Connectivity",
-                description: "Component allowing protected internet traffic from approved private networks into the VPC.",
-                details: "The VPN endpoint on the AWS side of a Site-to-Site VPN connection.",
+                description: "A virtual private gateway is the component that allows protected internet traffic to enter into the VPC. It allows a connection between your VPC and a private network only if it is coming from an approved network.",
+                details: "A virtual private gateway is the component that allows protected internet traffic to enter into the VPC. It allows a connection between your VPC and a private network only if it is coming from an approved network.",
                 useCases: ["Connecting on-premises offices to AWS VPCs", "Creating hybrid cloud architectures"],
                 keyTakeaway: "Used specifically for VPN and Direct Connect 'Private' traffic.",
                 link: "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPG.html",
@@ -202,8 +202,8 @@
             {
                 resource: "AWS Client VPN",
                 category: "Connectivity",
-                description: "Managed VPN service to connect remote workers and on-premises networks to the cloud.",
-                details: "A client-based VPN service that scales based on the number of users connected simultaneously.",
+                description: "Amazon Client VPC is a networking service you can use to connect your remote workers and on-premises networks to the cloud. It is a fully managed, elastic VPN service that automatically scales up or down based on user demand.",
+                details: "Amazon Client VPC is a networking service you can use to connect your remote workers and on-premises networks to the cloud. It is a fully managed, elastic VPN service that automatically scales up or down based on user demand.",
                 useCases: ["Remote employees accessing internal apps", "Developers connecting to private DBs"],
                 keyTakeaway: "Endpoint for individual users/laptops.",
                 link: "https://aws.amazon.com/vpn/client-vpn/",
@@ -213,8 +213,8 @@
             {
                 resource: "AWS Site-to-Site VPN",
                 category: "Connectivity",
-                description: "Secure connection between data centers/offices and AWS Cloud resources.",
-                details: "Creates an encrypted tunnel over the public internet between your network and your VPC.",
+                description: "AWS Site-to-Site VPN creates a secure connection between your data center or branch offices and your AWS Cloud resources.",
+                details: "AWS Site-to-Site VPN creates a secure connection between your data center or branch offices and your AWS Cloud resources.",
                 useCases: ["Quickly linking a branch office to AWS", "Backup for Direct Connect"],
                 keyTakeaway: "Fast to set up, but uses public internet bandwidth.",
                 link: "https://aws.amazon.com/vpn/site-to-site-vpn/",
@@ -224,8 +224,8 @@
             {
                 resource: "AWS PrivateLink",
                 category: "Connectivity",
-                description: "Privately connect VPCs to services as though they were in your own VPC.",
-                details: "Traffic doesn't leave the Amazon network. Uses Interface VPC Endpoints to connect services.",
+                description: "AWS PrivateLink is a highly available, scalable technology that you can use to privately connect your VPC to services and resources as though they were in your VPC.",
+                details: "AWS PrivateLink is a highly available, scalable technology that you can use to privately connect your VPC to services and resources as though they were in your VPC.",
                 useCases: ["Connecting to SaaS apps privately", "Exposing internal services to other VPCs"],
                 keyTakeaway: "Best for security; traffic never touches the public internet.",
                 link: "https://aws.amazon.com/privatelink/",
@@ -235,8 +235,8 @@
             {
                 resource: "AWS Direct Connect",
                 category: "Connectivity",
-                description: "Dedicated private network connection between your data center and AWS.",
-                details: "Bypasses the internet entirely for a consistent, high-bandwidth connection.",
+                description: "AWS Direct Connect is a service that provides a dedicated private connection between your data center and a VPC.",
+                details: "AWS Direct Connect is a service that provides a dedicated private connection between your data center and a VPC.",
                 useCases: ["Heavy data migration", "Real-time data feeds", "Predictable latency requirements"],
                 keyTakeaway: "Physical fiber connection; most expensive but highest performance.",
                 link: "https://aws.amazon.com/directconnect/",
@@ -244,10 +244,10 @@
                 iconColor: 'text-orange-500'
             },
             {
-                resource: "Network Access Control List (NACL)",
+                resource: "Network Access Control List (network ACL)",
                 category: "Security",
-                description: "Stateless packet filtering at the subnet level to control inbound/outbound traffic.",
-                details: "First line of defense for a subnet. Rules are evaluated in numerical order.",
+                description: "A network ACL allows or denies specific inbound or outbound traffic at the subnet level using stateless packet filtering.",
+                details: "A network ACL allows or denies specific inbound or outbound traffic at the subnet level using stateless packet filtering.",
                 useCases: ["Blocking specific IP addresses (Blacklisting)", "Broad subnet-level security"],
                 keyTakeaway: "Stateless: You must allow both Inbound AND Outbound.",
                 link: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
@@ -255,10 +255,10 @@
                 iconColor: 'text-red-500'
             },
             {
-                resource: "Security Groups",
+                resource: "Security groups",
                 category: "Security",
-                description: "Stateful packet filtering at the instance level to control traffic for a specific resource.",
-                details: "Acts as a virtual firewall for EC2 instances. All rules are 'Allow' by default.",
+                description: "Security groups control the inbound and outbound traffic for a resource at the instance level using stateful packet filtering.",
+                details: "Security groups control the inbound and outbound traffic for a resource at the instance level using stateful packet filtering.",
                 useCases: ["Permitting SSH/RDP access to instances", "Allowing web traffic on port 80/443"],
                 keyTakeaway: "Stateful: If you allow inbound, outbound is automatic.",
                 link: "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html",
@@ -268,8 +268,8 @@
             {
                 resource: "Domain Name System (DNS)",
                 category: "Routing",
-                description: "Translates human-readable domain names to machine-readable IP addresses.",
-                details: "The phonebook of the internet. AWS uses Route 53 to manage these records.",
+                description: "DNS translates human readable domain names to machine readable IP addresses (for example, 192.0.2.0).",
+                details: "DNS translates human readable domain names to machine readable IP addresses (for example, 192.0.2.0).",
                 useCases: ["Mapping example.com to an IP address", "Health checks for endpoints"],
                 keyTakeaway: "DNS = Human names to IPs.",
                 link: "https://aws.amazon.com/route53/what-is-dns/",
@@ -279,8 +279,8 @@
             {
                 resource: "Amazon Route 53",
                 category: "Routing",
-                description: "Scalable DNS web service for routing traffic, domain registration, and health checks.",
-                details: "Supports advanced routing like Latency-based, Geolocation, and Failover.",
+                description: "Route 53 is a scalable and reliable DNS web service that helps developers and businesses route end users to internet applications, whether they’re hosted in AWS or elsewhere. It also supports domain registration, health checks, and advanced traffic routing policies.",
+                details: "Route 53 is a scalable and reliable DNS web service that helps developers and businesses route end users to internet applications, whether they’re hosted in AWS or elsewhere. It also supports domain registration, health checks, and advanced traffic routing policies.",
                 useCases: ["Global application routing", "Automated failover between regions"],
                 keyTakeaway: "Highly available (100% SLA) global DNS service.",
                 link: "https://aws.amazon.com/route53/",
@@ -290,8 +290,8 @@
             {
                 resource: "Amazon CloudFront",
                 category: "Content Delivery",
-                description: "CDN service that speeds up distribution of content through edge locations with low latency.",
-                details: "Caches static and dynamic content at Edge Locations closer to users.",
+                description: "CloudFront is a web service that speeds up distribution of your web content to your users through a worldwide network of data centers called edge locations. It securely delivers content with low latency and high transfer speeds.",
+                details: "CloudFront is a web service that speeds up distribution of your web content to your users through a worldwide network of data centers called edge locations. It securely delivers content with low latency and high transfer speeds.",
                 useCases: ["Streaming video content", "Speeding up website image loading", "DDoS protection via AWS Shield"],
                 keyTakeaway: "Content is cached globally for performance.",
                 link: "https://aws.amazon.com/cloudfront/",
@@ -301,8 +301,8 @@
             {
                 resource: "AWS Global Accelerator",
                 category: "Performance",
-                description: "Improves availability and performance by routing traffic through the AWS global network.",
-                details: "Provides two static IP addresses as a fixed entry point to your applications.",
+                description: "Global Accelerator is a networking service that helps improve the availability and performance of applications for global users by routing traffic through the AWS global network. It helps improve application availability, performance, and security.",
+                details: "Global Accelerator is a networking service that helps improve the availability and performance of applications for global users by routing traffic through the AWS global network. It helps improve application availability, performance, and security.",
                 useCases: ["Non-HTTP use cases (gaming, VoIP)", "Instant failover across regions"],
                 keyTakeaway: "Uses the AWS Private Network, not the public internet.",
                 link: "https://aws.amazon.com/global-accelerator/",
@@ -312,8 +312,8 @@
             {
                 resource: "Amazon Transit Gateway",
                 category: "Connectivity",
-                description: "Network transit hub used to interconnect VPCs and on-premises networks.",
-                details: "Simplifies network topology by acting as a central hub. No more complex peering webs.",
+                description: "Amazon VPC Transit Gateways is a network transit hub used to interconnect VPCs and on-premises networks.",
+                details: "Amazon VPC Transit Gateways is a network transit hub used to interconnect VPCs and on-premises networks.",
                 useCases: ["Connecting 100s of VPCs together", "Centralizing internet egress/ingress"],
                 keyTakeaway: "Hub-and-spoke model for large architectures.",
                 link: "https://aws.amazon.com/transit-gateway/",
@@ -323,8 +323,8 @@
             {
                 resource: "NAT Gateway",
                 category: "Connectivity",
-                description: "Allows instances in a private subnet to connect to the internet while preventing external initiation.",
-                details: "Managed NAT service that scales automatically. Replaces older NAT Instances.",
+                description: "Network Address Translation (NAT) gateway allows instances in a private subnet to connect with services outside your VPC. External services can't initiate a connection with those instances.",
+                details: "Network Address Translation (NAT) gateway allows instances in a private subnet to connect with services outside your VPC. External services can't initiate a connection with those instances.",
                 useCases: ["Letting private DBs download software patches", "Securing egress-only traffic"],
                 keyTakeaway: "Outbound traffic only; initiated from inside.",
                 link: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
@@ -332,10 +332,10 @@
                 iconColor: 'text-emerald-500'
             },
             {
-                resource: "Amazon API Gateway",
+                resource: "API Gateway",
                 category: "Application",
-                description: "Service for creating, publishing, maintaining, monitoring, and securing APIs at scale.",
-                details: "Handles traffic management, CORS support, authorization, and throttling.",
+                description: "The Amazon API Gateway is an AWS service for creating, publishing, maintaining, monitoring, and securing APIs at any scale. It handles all the tasks involved in accepting and processing up to hundreds of thousands of concurrent API calls.",
+                details: "The Amazon API Gateway is an AWS service for creating, publishing, maintaining, monitoring, and securing APIs at any scale. It handles all the tasks involved in accepting and processing up to hundreds of thousands of concurrent API calls.",
                 useCases: ["Building serverless backends with Lambda", "Exposing legacy APIs safely"],
                 keyTakeaway: "The 'Front Door' for application APIs.",
                 link: "https://aws.amazon.com/api-gateway/",
@@ -442,7 +442,7 @@
                             ${row.category}
                         </span>
                     </td>
-                    <td class="px-6 py-5 text-sm text-slate-500 line-clamp-1 max-w-xs mt-4">
+                    <td class="px-6 py-5 text-sm text-slate-500 line-clamp-1 max-w-xs">
                         ${row.description}
                     </td>
                     <td class="px-6 py-5 text-right whitespace-nowrap">
